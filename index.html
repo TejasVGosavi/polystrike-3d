@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-hud="nord">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Polystrike 3D</title>
+  <meta name="description" content="A procedural low-poly tactical FPS that runs entirely in the browser - no external assets.">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="hud" class="hidden"></div>
+  <div id="lobby" class="hidden"></div>
+  <div id="pause" class="overlay hidden"></div>
+  <div id="post" class="overlay hidden"></div>
+  <div id="gtoasts"></div>
+  <div id="boot">
+    <div class="boot-box">
+      <div class="logo"><span>POLY</span>STRIKE<em>3D</em></div>
+      <div id="boot-msg">Loading engine…</div>
+    </div>
+  </div>
+  <noscript><div style="position:fixed;inset:0;display:grid;place-items:center;background:#05070b;color:#fff">Polystrike 3D needs JavaScript and WebGL2.</div></noscript>
+
+  <script>
+    /* Three.js loader: try the CDN first, then a second CDN, then the bundled ./vendor copy.
+       The first source that answers wins and is wired into an import map before the game boots. */
+    (function () {
+      var SOURCES = [
+        'https://unpkg.com/three@0.160.0/build/three.module.js',
+        'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+        new URL('vendor/three.module.js', location.href).href
+      ];
+      var msg = document.getElementById('boot-msg');
+      function fail(text) { msg.innerHTML = text; }
+      try {
+        var t = document.createElement('canvas');
+        if (!(t.getContext('webgl2'))) { fail('Polystrike 3D needs <code>WebGL2</code>, which this browser or device does not provide. Try a current desktop Chrome, Edge, Firefox or Safari.'); return; }
+      } catch (e) { fail('WebGL2 check failed: ' + e.message); return; }
+      function start(url) {
+        msg.textContent = 'Starting…';
+        var map = document.createElement('script'); map.type = 'importmap';
+        map.textContent = JSON.stringify({ imports: { three: url } });
+        document.head.appendChild(map);
+        var m = document.createElement('script'); m.type = 'module'; m.src = 'js/main.js';
+        m.onerror = function () { fail('The game scripts could not be loaded. If you opened <code>index.html</code> directly from disk, serve the folder over HTTP instead (for example <code>python3 -m http.server</code>) - browsers block ES modules on file:// URLs.'); };
+        document.body.appendChild(m);
+      }
+      function probe(i) {
+        if (i >= SOURCES.length) { fail('Could not load Three.js from the CDN or the local <code>vendor/</code> folder.'); return; }
+        msg.textContent = i === 0 ? 'Loading engine…' : 'Primary CDN unreachable, trying fallback ' + i + '…';
+        var done = false, link = document.createElement('link');
+        var timer = setTimeout(function () { if (!done) { done = true; link.remove(); probe(i + 1); } }, i === SOURCES.length - 1 ? 15000 : 6000);
+        link.rel = 'modulepreload'; link.href = SOURCES[i]; link.crossOrigin = 'anonymous';
+        link.onload = function () { if (done) return; done = true; clearTimeout(timer); start(SOURCES[i]); };
+        link.onerror = function () { if (done) return; done = true; clearTimeout(timer); probe(i + 1); };
+        document.head.appendChild(link);
+      }
+      probe(0);
+    })();
+  </script>
+</body>
+</html>

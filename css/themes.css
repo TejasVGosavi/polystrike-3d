@@ -1,0 +1,47 @@
+/* themes.css — five HUD / UI themes as CSS variable sets, selected with <html data-hud="…">. */
+:root, [data-hud="nord"] {
+  /* Arctic Nord Tactical */
+  --bg: #2E3440; --panel: rgba(46, 52, 64, 0.82); --panel-solid: #3B4252; --line: rgba(136, 192, 208, 0.28);
+  --text: #ECEFF4; --muted: #A5B0C2; --accent: #88C0D0; --accent2: #EBCB8B; --bad: #BF616A; --good: #A3BE8C; --on-accent: #1d222b;
+  --radius: 4px; --glow: 0 0 14px rgba(136, 192, 208, 0.25);
+  --font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+[data-hud="cs2"] {
+  /* CS2 Competitive Minimalist */
+  --bg: #0e1216; --panel: rgba(14, 18, 22, 0.66); --panel-solid: #171c22; --line: rgba(255, 255, 255, 0.14);
+  --text: #eef1f4; --muted: #98a1ab; --accent: #3df56d; --accent2: #f2c14e; --bad: #ec4b52; --good: #3df56d; --on-accent: #06130a;
+  --radius: 2px; --glow: none;
+  --font: Consolas, "Roboto Mono", "Courier New", monospace;
+}
+[data-hud="cyber"] {
+  /* Cyberpunk Neon HUD */
+  --bg: #0a0614; --panel: rgba(12, 6, 26, 0.8); --panel-solid: #170c30; --line: rgba(0, 245, 212, 0.4);
+  --text: #f4f0ff; --muted: #9d8fc4; --accent: #00F5D4; --accent2: #FF007F; --bad: #ff3a6e; --good: #00f5a0; --on-accent: #02161a;
+  --radius: 0px; --glow: 0 0 18px rgba(0, 245, 212, 0.45), 0 0 4px rgba(255, 0, 127, 0.5);
+  --font: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+}
+[data-hud="nvg"] {
+  /* Mil-Spec Night Vision */
+  --bg: #04100a; --panel: rgba(3, 18, 8, 0.78); --panel-solid: #08200f; --line: rgba(57, 255, 20, 0.35);
+  --text: #b8ffb0; --muted: #6fb868; --accent: #39FF14; --accent2: #c9ff4a; --bad: #ff6b3d; --good: #39FF14; --on-accent: #021204;
+  --radius: 1px; --glow: 0 0 10px rgba(57, 255, 20, 0.35);
+  --font: "Lucida Console", Consolas, "Courier New", monospace;
+}
+[data-hud="arcade"] {
+  /* Retro Low-Poly Arcade */
+  --bg: #1b1034; --panel: rgba(27, 16, 52, 0.88); --panel-solid: #2a1850; --line: #ffd23f;
+  --text: #fff6e0; --muted: #c3b0e8; --accent: #ffd23f; --accent2: #ff6b9a; --bad: #ff4d6d; --good: #5fe38a; --on-accent: #1b1034;
+  --radius: 0px; --glow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  --font: "Courier New", Courier, monospace;
+}
+
+/* per-theme flourishes */
+[data-hud="cyber"] .board, [data-hud="cyber"] .card, [data-hud="cyber"] .opts, [data-hud="cyber"] .panel, [data-hud="cyber"] .detail { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px)); }
+[data-hud="cyber"] .b-title, [data-hud="cyber"] .logo { text-shadow: 0 0 12px var(--accent), 2px 0 var(--accent2); }
+[data-hud="cyber"] #hud { text-transform: uppercase; letter-spacing: 0.5px; }
+[data-hud="nvg"] #hud::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px); mix-blend-mode: multiply; }
+[data-hud="nvg"] #hud { text-shadow: 0 0 6px rgba(57, 255, 20, 0.6); }
+[data-hud="arcade"] .board, [data-hud="arcade"] #vitals, [data-hud="arcade"] #br, [data-hud="arcade"] .ab, [data-hud="arcade"] .kf, [data-hud="arcade"] #timer-box { border-width: 3px; border-color: var(--accent); box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.6); }
+[data-hud="arcade"] .b-title { text-shadow: 4px 4px 0 #000; }
+[data-hud="cs2"] .board, [data-hud="cs2"] #vitals, [data-hud="cs2"] #br, [data-hud="cs2"] #timer-box { backdrop-filter: none; border-color: transparent; }
+[data-hud="cs2"] #abilities { opacity: 0.8; }
